@@ -1,0 +1,76 @@
+{
+  "issue_key": "CMS-MVP-001",
+  "summary": "CMS MVP 초기 구축",
+  "issue_type": "에픽",
+  "priority": "High",
+  "mode": "create",
+  "repo_name": "cms-project",
+  "repo_description": "Content Management System - Spring Boot + React + PostgreSQL",
+  "repo_private": false,
+  "request_summary": "Spring Boot + React + PostgreSQL 기반의 CMS MVP를 처음부터 구축한다. 포털/관리자 영역 분리, 폴더 트리 CRUD, 게시글 CRUD(DRAFT/PUBLISHED/OFFLINE 상태), Markdown 에디터/렌더러, 공용 헤더+사이드바를 포함한다. Docker Compose로 실행 즉시 동작해야 한다.",
+  "scope_hint": {
+    "domain": "전체",
+    "component": "백엔드 + 프론트엔드 + 인프라",
+    "api": "전체 API",
+    "table": "cms_folder, cms_article"
+  },
+  "analysis": {
+    "change_type": "new_project_creation",
+    "spec_change_required": false,
+    "confidence": 0.95,
+    "reason": [
+      "Spring Boot + React + PostgreSQL 신규 프로젝트 생성",
+      "Docker Compose로 즉시 실행 가능한 구조",
+      "폴더 트리와 게시글 CRUD가 핵심 기능",
+      "인증은 MVP 범위 제외"
+    ]
+  },
+  "ranked_candidates": [
+    {
+      "rank": 1,
+      "type": "신규 생성",
+      "file": "docker-compose.yml",
+      "score": 0.99,
+      "reason": "PostgreSQL + Spring Boot 앱을 한 번에 실행하는 Docker Compose 파일"
+    },
+    {
+      "rank": 2,
+      "type": "신규 생성",
+      "file": "backend/src/main/resources/schema.sql",
+      "score": 0.99,
+      "reason": "cms_folder, cms_article 테이블 DDL 및 샘플 데이터"
+    },
+    {
+      "rank": 3,
+      "type": "신규 생성",
+      "file": "backend/src/main/java/com/cms",
+      "score": 0.98,
+      "reason": "Spring Boot 백엔드 전체 (Controller, Service, Mapper, DTO, Entity)"
+    },
+    {
+      "rank": 4,
+      "type": "신규 생성",
+      "file": "frontend/src",
+      "score": 0.97,
+      "reason": "React + Vite 프론트엔드 전체 (라우터, 페이지, 컴포넌트, API 클라이언트)"
+    },
+    {
+      "rank": 5,
+      "type": "신규 생성",
+      "file": "backend/Dockerfile",
+      "score": 0.95,
+      "reason": "Spring Boot 앱 Docker 이미지 빌드 파일"
+    }
+  ],
+  "missing_information": [],
+  "evidence": [
+    "요구사항 명세서 REQ-001~REQ-025, REQ-035~REQ-036 기반",
+    "Must 우선순위 항목 위주로 구현",
+    "인증(REQ-038~REQ-042) 제외"
+  ],
+  "spec_path": "specs/001-cms-mvp",
+  "next_step": {
+    "route": "code_agent",
+    "action": "신규 프로젝트 생성"
+  }
+}

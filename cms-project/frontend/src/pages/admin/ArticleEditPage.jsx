@@ -1,0 +1,3 @@
+import { useEffect, useState } from 'react'; import { useParams } from 'react-router-dom'; import { articleApi } from '../../api';
+export default function ArticleEditPage(){const {articleCode}=useParams(); const [f,setF]=useState(null); useEffect(()=>{articleApi.get(articleCode).then(setF)},[articleCode]); if(!f)return null;
+return <div><h2>게시글 수정</h2><input value={f.title||''} onChange={e=>setF({...f,title:e.target.value})}/><textarea value={f.contentMd||''} onChange={e=>setF({...f,contentMd:e.target.value})}/><button onClick={()=>articleApi.update(f)}>저장</button><button onClick={()=>articleApi.publish(articleCode)}>발행</button><button onClick={()=>articleApi.offline(articleCode)}>오프라인</button></div>}
